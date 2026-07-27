@@ -1,0 +1,190 @@
+/*
+ * Excellence Points - Schedulix Color Adaptive Theme
+ * Minimalist layout with exact color system & gradients extracted from Schedulix.
+ */
+
+.ep-panel {
+    direction: rtl;
+    width: 100%;
+    
+    /* Extracted Schedulix Color System */
+    --ep-primary: #1F4FA3;      /* Deep Schedulix Blue */
+    --ep-secondary: #1B76C4;    /* Vibrant Action Blue */
+    --ep-accent: #6A2C91;       /* Premium Schedulix Purple */
+    --ep-highlight: #2EA0DA;    /* Bright Sky Blue Glow */
+    --ep-glow-purple: #8B5EA7;  /* Soft Purple Glow */
+    --ep-ink: #13315E;          /* Deep Contrast Text */
+    
+    /* Layout & Alignment */
+    display: flex;
+    flex-direction: row-reverse; /* Places Total points prominently on one side and criteria on the other */
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    
+    /* Exact Schedulix shell style integration */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(46, 160, 218, 0.18), transparent 28%),
+        radial-gradient(circle at 90% 5%, rgba(106, 44, 145, 0.18), transparent 30%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(230, 230, 230, 0.82));
+    border: 1px solid rgba(31, 79, 163, 0.16);
+    box-shadow:
+        0 22px 50px rgba(31, 79, 163, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+/* Elegant float on hover to match parent block design */
+.ep-panel:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 28px 60px rgba(31, 79, 163, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Background floating orb effect utilizing extracted colors */
+.ep-panel::before {
+    content: "";
+    position: absolute;
+    inset: -120px auto auto -120px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: conic-gradient(from 120deg, rgba(31, 79, 163, 0.02), rgba(46, 160, 218, 0.28), rgba(106, 44, 145, 0.22), rgba(31, 79, 163, 0.02));
+    filter: blur(2px);
+    animation: epOrbFloat 9s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* Subtle Schedulix Grid lines pattern */
+.ep-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(31, 79, 163, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 79, 163, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle at center, rgba(0,0,0,0.42), transparent 72%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Criteria Grid layout (Four smaller boxes on the side) */
+.ep-panel .ep-criteria {
+    flex: 1 1 65%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Split into 2 parallel columns */
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Individual criteria card style */
+.ep-panel .ep-criterion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(31, 79, 163, 0.08);
+    box-shadow: 0 4px 10px rgba(31, 79, 163, 0.02);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ep-panel .ep-criterion:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(46, 160, 218, 0.35);
+    box-shadow: 0 8px 18px rgba(31, 79, 163, 0.06);
+    transform: translateY(-1px);
+}
+
+/* Icon style matching button/head elements */
+.ep-panel .ep-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    inline-size: 2.2rem;
+    block-size: 2.2rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(31, 79, 163, 0.08), rgba(46, 160, 218, 0.08));
+    color: var(--ep-primary);
+    font-size: 1.05rem;
+    transition: all 0.2s ease;
+}
+
+.ep-panel .ep-criterion:hover .ep-icon {
+    background: linear-gradient(135deg, var(--ep-secondary), var(--ep-highlight));
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Clean Typography for text and counts */
+.ep-panel .ep-label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ep-ink);
+}
+
+.ep-panel .ep-count {
+    flex: 0 0 auto;
+    font-weight: 900;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ep-primary);
+}
+
+/* Total Points: The bigger, hero portion of the block */
+.ep-panel .ep-total {
+    flex: 1 1 35%; /* Larger portion */
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 24px;
+    border-radius: 20px;
+    
+    /* Styled like the main Schedulix purple header pill */
+    background: linear-gradient(135deg, var(--ep-primary), var(--ep-accent));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 28px rgba(106, 44, 145, 0.22);
+    text-align: center;
+    transition: all 0.25s ease;
+}
+
+.ep-panel:hover .ep-total {
+    transform: scale(1.02);
+    box-shadow: 0 16px 32px rgba(106, 44, 145, 0.3);
+}
+
+/* Total Labels Inside the Hero Box */
+.ep-panel .ep-total-label {
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.ep-panel .ep-total-value {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,
